@@ -1,4 +1,4 @@
-const input = Deno.readTextFileSync('./day-1-input.txt')
+const input = Deno.readTextFileSync('./day-1-input.txt');
 
 const inputLines = input
   .split('\n')
