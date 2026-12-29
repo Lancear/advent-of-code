@@ -13,6 +13,8 @@ console.log(
   )
 );
 
+
+
 function measureInstructionsDistance(pattern: string[], instructions: string[]) {
   let currPosition = 0;
   let distance = 0;

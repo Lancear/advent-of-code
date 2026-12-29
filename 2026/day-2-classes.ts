@@ -64,6 +64,8 @@ class Instructions {
   }
 }
 
+
+
 const input = Deno.readTextFileSync('./day-2-input.txt');
 
 const pattern = new Pattern(['r', 'o', 'y', 'g', 'b', 'v']);

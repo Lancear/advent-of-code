@@ -7,6 +7,8 @@ console.log('distance:', measureInstructionsDistance(pattern, instructions));
 const shuffledInstuctions = shuffleInstructionsForLongestDistance(pattern, instructions);
 console.log('longest distance:', measureInstructionsDistance(pattern, shuffledInstuctions));
 
+
+
 function measureInstructionsDistance(pattern: string[], instructions: string[]) {
   let distance = 0;
   let currWaypoint = pattern[0];

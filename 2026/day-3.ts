@@ -6,7 +6,12 @@ const inputGrid = input
 
 const TREE = '#';
 
-function countTreeSquares(grid: string[]) {
+console.log("squares of trees:", countSquaresOfTrees(inputGrid));
+console.log("squares of trees in any rotation:", countSquaresOfTreesInAnyRotation(inputGrid));
+
+
+
+function countSquaresOfTrees(grid: string[]) {
   let nrOfTreeSquares = 0;
 
   for (let rowIdx = 0; rowIdx < grid.length; rowIdx++) {
@@ -32,7 +37,7 @@ function countTreeSquares(grid: string[]) {
   return nrOfTreeSquares;
 }
 
-function countTreeSquaresInAnyRotation(grid: string[]) {
+function countSquaresOfTreesInAnyRotation(grid: string[]) {
   let nrOfTreeSquares = 0;
 
   for (let rowIdx = 0; rowIdx < grid.length; rowIdx++) {
@@ -65,5 +70,3 @@ function isSquareOfTrees(grid: string[], topLeftPosition: {rowIdx:number, colIdx
   return [topLeft, topRight, bottomLeft, bottomRight].every(place => place === TREE);
 }
 
-console.log("tree squares:", countTreeSquares(inputGrid));
-console.log("tree squares in any rotation:", countTreeSquaresInAnyRotation(inputGrid));

@@ -15,6 +15,7 @@ console.log("most common:", multiplyIds(idsSortedByInventory.slice(0, 3)));
 console.log("least common:", multiplyIds(idsSortedByInventory.slice(-3)));
 
 
+
 function countIdInventory(arr: string[]) {
   const inventory: Record<string, number> = {};
   
