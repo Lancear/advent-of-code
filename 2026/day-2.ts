@@ -1,72 +1,50 @@
 const input = Deno.readTextFileSync('./day-2-input.txt');
-
 const instructions = input.split('').slice(0, -1);
-
 const pattern = ['r', 'o', 'y', 'g', 'b', 'v'];
 
 console.log('distance:', measureInstructionsDistance(pattern, instructions));
-console.log(
-  'longest distance:', 
-  measureInstructionsDistance(
-    pattern, 
-    shuffleInstructionsForLongestDistance(pattern, instructions),
-  )
-);
+
+const shuffledInstuctions = shuffleInstructionsForLongestDistance(pattern, instructions);
+console.log('longest distance:', measureInstructionsDistance(pattern, shuffledInstuctions));
 
 
 
 function measureInstructionsDistance(pattern: string[], instructions: string[]) {
-  let currPosition = 0;
   let distance = 0;
+  let currWaypoint = pattern[0];
 
-  for (const instruction of instructions) {
-    const nextPosition = getNextPosition(pattern, instruction);
-    const d = measurePositionsDistance(pattern, currPosition, nextPosition);
-
-    distance += d;
-    currPosition = nextPosition;
+  for (const nextWaypoint of instructions) {
+    distance += distanceBetweenWaypoints(pattern, currWaypoint, nextWaypoint);
+    currWaypoint = nextWaypoint;
   }
 
   return distance;
 }
 
-function getNextPosition(pattern: string[], instruction: string) {
-  return pattern.indexOf(instruction);
+function distanceBetweenWaypoints(pattern: string[], currWaypoint: string, nextWaypoint: string) {
+  const currPosition = pattern.indexOf(currWaypoint);
+  const nextPosition = pattern.indexOf(nextWaypoint);
+
+  const distance = (nextPosition + pattern.length - currPosition) % pattern.length;
+  return distance || pattern.length;
 }
 
-function measurePositionsDistance(
-  pattern: string[], 
-  currPosition: number, 
-  nextPosition: number,
-) {
-  return currPosition === nextPosition
-    ? pattern.length
-    : (nextPosition + pattern.length - currPosition) % pattern.length;
-}
-
+// simply sort the instructions based on the pattern value instead of counting and building anew
 function shuffleInstructionsForLongestDistance(pattern: string[], instructions: string[]) {
-  const furthestInstructions = [pattern[0], ...pattern.slice(1).toReversed()];
-  const instructionCounts = countInstructions(instructions);
-
-  const shuffledInstructions: string[] = [];
-
-  for (const instruction of furthestInstructions) {
-    shuffledInstructions.push(
-      ...Array.from({ length: instructionCounts[instruction] })
-        .fill(instruction) as string[]
-    );
-  }
-
-  return shuffledInstructions;
+  const waypointCounts = countWaypoints(instructions);
+  return sortWaypointsByFurthestDistance(pattern)
+    .reduce<string>((acc, waypoint) => acc += waypoint.repeat(waypointCounts[waypoint]), '')
+    .split('');
 }
 
-function countInstructions(instructions: string[]) {
-  const counts: Record<string, number> = {};
-  
-  for (const instruction of instructions) {
-    counts[instruction] ??= 0;
-    counts[instruction]++;
-  }
+function countWaypoints(instructions: string[]) {
+  return instructions.reduce<Record<string, number>>((counts, waypoint) => {
+    counts[waypoint] ??= 0;
+    counts[waypoint]++;
+    return counts;
+  }, {});
+}
 
-  return counts;
+function sortWaypointsByFurthestDistance(pattern: string[]) {
+  return [pattern[0], ...pattern.slice(1).toReversed()];
 }
