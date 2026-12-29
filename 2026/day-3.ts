@@ -9,6 +9,8 @@ const TREE = '#';
 console.log("squares of trees:", countSquaresOfTrees(inputGrid));
 console.log("squares of trees in any rotation:", countSquaresOfTreesInAnyRotation(inputGrid));
 
+// ToDo: try sides approach -> tree positions to all pairs as sides -> find perpendicular side to complete to square 
+
 
 
 function countSquaresOfTrees(grid: string[]) {
