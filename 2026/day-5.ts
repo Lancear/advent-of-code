@@ -45,6 +45,7 @@ function findAllPossibleOutcomes(buttons: string[], maxButtonPresses?: number) {
     buttonPresses++;
   }
 
+  console.log("nr of possible outcomes:", outcomes.size);
   return outcomes;
 }
 
@@ -79,4 +80,3 @@ function createFunctionsForButtons(buttons: string[]) {
     return (num: number) => parseInt(num.toString(10) + button, 10);
   });
 }
-
